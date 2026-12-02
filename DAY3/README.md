@@ -276,69 +276,69 @@ The following screenshots document my Day 3 practical exercises and workshop dem
 
 **1. Arithmetic and Multiplier Pipeline Exercise**
 
-![Arithmetic Exercise](assets/day3-01.jpeg)
+![Arithmetic Exercise](Screenshots/day3.1.jpeg)
 
 **2. Validity and Signal-Flow Exercise**
 
-![Validity Exercise](assets/day3-02.jpeg)
+![Validity Exercise](Screenshots/day3.2.jpeg)
 
 **3. NOT Gate Implementation**
 
-![NOT Gate](assets/day3-03.jpeg)
+![NOT Gate](Screenshots/day3.3.jpeg)
 
 **4. Vector Addition**
 
-![Vector Addition](assets/day3-04.jpeg)
+![Vector Addition](Screenshots/day3.4.jpeg)
 
 **5. 2:1 Multiplexer**
 
-![MUX Implementation](assets/day3-05.jpeg)
+![MUX Implementation](Screenshots/day3.5.jpeg)
 
 **6. 8-bit Multiplexer**
 
-![8-bit MUX](assets/day3-06.jpeg)
+![8-bit MUX](Screenshots/day3.6.jpeg)
 
 **7. Arithmetic Calculator**
 
-![Arithmetic Calculator](assets/day3-07.jpeg)
+![Arithmetic Calculator](Screenshots/day3.7.jpeg)
 
 ### B. Sequential Logic and Pipelining
 
 **8. Sequential Counter Exercise**
 
-![Sequential Exercise](assets/day3-08.jpeg)
+![Sequential Exercise](Screenshots/day3.8.jpeg)
 
 **9. Counter Implementation and Waveform**
 
-![Counter Waveform](assets/day3-09.jpeg)
+![Counter Waveform](Screenshots/day3.9.jpeg)
 
 **10. Pipelined Calculator**
 
-![Pipelined Calculator](assets/day3-10.jpeg)
+![Pipelined Calculator](Screenshots/day3.10.jpeg)
 
 **11. Simple Pipeline – Timing Abstract**
 
-![Timing Abstract](assets/day3-11.jpeg)
+![Timing Abstract](Screenshots/day3.11.jpeg)
 
 **12. Pipeline Retiming**
 
-![Pipeline Retiming](assets/day3-12.jpeg)
+![Pipeline Retiming](Screenshots/day3.12.jpeg)
 
 **13. Pythagoras Pipeline**
 
-![Pythagoras Pipeline](assets/day3-13.jpeg)
+![Pythagoras Pipeline](Screenshots/day3.13.jpeg)
 
 **14. Pipeline Error-Condition Exercise**
 
-![Pipeline Error Condition](assets/day3-14.jpeg)
+![Pipeline Error Condition](Screenshots/day3.14.jpeg)
 
 **15. Two-Cycle Calculator and Waveform**
 
-![Two Cycle Calculator](assets/day3-15.jpeg)
+![Two Cycle Calculator](Screenshots/day3.15.jpeg)
 
 **16. Hierarchical Design – 3D Distance Calculation**
 
-![Hierarchical Design](assets/day3-16.jpeg)
+![Hierarchical Design](Screenshots/day3.16.jpeg)
 
 ## 14. Key Learnings
 
