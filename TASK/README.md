@@ -267,8 +267,7 @@ The baseline simulation provides the reference behaviour for comparison with the
 
 ### 7.1 Divide-by-1 mode
 
-![Divide-by-1 GTKWave Waveform](images/screenshots/SOC_2.webp)
-
+![Divide by 1](images/screenshots/SOC_2.png)
 
 **Figure 5.** Modified design waveform with `div_sel = 2'b00`.
 
@@ -286,7 +285,7 @@ The `core_clk` waveform follows the `pll_clk` waveform.
 
 ### 7.2 Divide-by-2 mode
 
-![Divide-by-2 GTKWave Waveform](images/screenshots/SOC_3.webp)
+![Divide by 2](images/screenshots/SOC_3.png)
 
 **Figure 6.** Modified design waveform with `div_sel = 2'b01`.
 
@@ -304,7 +303,7 @@ The output clock period is twice the PLL clock period.
 
 ### 7.3 Divide-by-4 mode
 
-![Divide-by-4 GTKWave Waveform](images/screenshots/SOC_4.webp)
+![Divide by 4](images/screenshots/SOC_4.png)
 **Figure 7.** Modified design waveform with `div_sel = 2'b10`.
 
 In this configuration, the divide-by-4 clock is selected.
@@ -356,7 +355,7 @@ Therefore, the DAC input updates generally occur less frequently in the slower c
 
 ## 9. Architecture Questions and Answers
 
-![Handwritten architecture questions and answers](images/05_architecture_answers.jpg)
+![Architecture Questions and Answers](images/SOC_9.jpeg)
 
 **Figure 8.** Handwritten answers covering clock safety, generated-clock constraints and clock switching glitches.
 
