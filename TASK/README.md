@@ -422,18 +422,9 @@ Possible effects include:
 
 In this implementation, the selection is captured during reset and held stable during normal operation.
 
-## 10. Final Conclusion
+## 10. Conclusion
 
-The programmable clock divider was integrated between the PLL and the RISC-V processor core in the VSDBabySoC architecture.
-
-Three operating modes were implemented: divide-by-1, divide-by-2 and divide-by-4, controlled through the two-bit input `div_sel`.
-
-The expected clock periods were calculated manually as 25 ns, 50 ns and 100 ns, respectively. The modified pre-synthesis simulation waveforms verified the corresponding clock behaviour.
-
-This task provided practical understanding of sequential RTL design, clock frequency division, clock selection, waveform verification and generated-clock timing constraints.
-
-The implementation also highlights the importance of glitch-free clock switching and proper timing constraints when using derived clocks in digital systems.
-
+The programmable clock divider was integrated between the PLL and the RISC-V processor core, supporting divide-by-1, divide-by-2 and divide-by-4 modes. The manually predicted clock periods of 25 ns, 50 ns and 100 ns were compared against the measured simulation results. The DAC output behaviour was analysed based on changes in the RV_TO_DAC[9:0] bus and processor execution timing. The task demonstrated clock division, clock selection, generated-clock constraints and the importance of glitch-free clock switching.
 ---
 
 ## 11. Repository Structure
