@@ -28,8 +28,7 @@ The design is verified through baseline and modified pre-synthesis simulations. 
 
 ## 2. Hand-Drawn Architecture Diagram
 
-![Hand-drawn programmable clock divider architecture](images/01_architecture_diagram.jpg)
-
+![Hand-drawn Architecture Diagram](images/SOC_5.jpeg)
 **Figure 1.** Hand-drawn architecture showing the integration of the programmable clock divider between the PLL and the RISC-V processor core.
 
 ### Architecture explanation
@@ -56,8 +55,7 @@ The processor generates a 10-bit digital output bus, `RV_TO_DAC[9:0]`, which is 
 
 ## 3. Hand-Drawn Prediction and Calculations
 
-![Handwritten reference clock and PLL calculations](images/02_clock_calculations.jpg)
-
+![Reference Clock and PLL Calculations](images/SOC_6.jpeg)
 **Figure 2.** Hand calculations for the reference clock and PLL output period.
 
 ### 3.1 Reference clock
@@ -106,7 +104,7 @@ f_{OUT}=\frac{f_{IN}}{N}
 | /2 | \(2\times25\) | 50 ns | 20 MHz |
 | /4 | \(4\times25\) | 100 ns | 10 MHz |
 
-![Handwritten frequency and waveform predictions](images/03_clock_waveform_predictions.jpg)
+![Clock Waveform Predictions](images/SOC_7.jpeg)
 
 **Figure 3.** Hand-drawn expected waveforms for divide-by-1, divide-by-2 and divide-by-4 modes.
 
@@ -123,6 +121,10 @@ These calculated values are used as reference values during simulation verificat
 ### 4.1 Modified design architecture
 
 The programmable clock divider is implemented as a separate Verilog module and instantiated in the VSDBabySoC top-level module.
+
+![Clock Period and Frequency Calculations](images/SOC_8.jpeg)
+
+**Figure 4.** Calculated output clock periods and frequencies.
 
 **Module:** `clock_divider.v`
 
@@ -245,7 +247,7 @@ The modified testbench applies the three division configurations. The selection 
 
 ## 6. Simulation Results – Baseline
 
-![Baseline GTKWave waveform](screenshots/01_baseline_waveform.png)
+![Baseline GTKWave Waveform](images/screenshots/SOC_1.webp)
 
 **Figure 4.** Baseline pre-synthesis simulation showing the original VSDBabySoC signals.
 
@@ -265,7 +267,8 @@ The baseline simulation provides the reference behaviour for comparison with the
 
 ### 7.1 Divide-by-1 mode
 
-![Divide-by-1 GTKWave waveform](screenshots/02_divide_by_1.png)
+![Divide-by-1 GTKWave Waveform](images/screenshots/SOC_2.webp)
+
 
 **Figure 5.** Modified design waveform with `div_sel = 2'b00`.
 
@@ -283,7 +286,7 @@ The `core_clk` waveform follows the `pll_clk` waveform.
 
 ### 7.2 Divide-by-2 mode
 
-![Divide-by-2 GTKWave waveform](screenshots/03_divide_by_2.png)
+![Divide-by-2 GTKWave Waveform](images/screenshots/SOC_3.webp)
 
 **Figure 6.** Modified design waveform with `div_sel = 2'b01`.
 
@@ -301,8 +304,7 @@ The output clock period is twice the PLL clock period.
 
 ### 7.3 Divide-by-4 mode
 
-![Divide-by-4 GTKWave waveform](screenshots/04_divide_by_4.png)
-
+![Divide-by-4 GTKWave Waveform](images/screenshots/SOC_4.webp)
 **Figure 7.** Modified design waveform with `div_sel = 2'b10`.
 
 In this configuration, the divide-by-4 clock is selected.
