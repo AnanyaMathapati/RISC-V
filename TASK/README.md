@@ -267,7 +267,7 @@ The baseline simulation provides the reference behaviour for comparison with the
 
 ### 7.1 Divide-by-1 mode
 
-![Divide by 1](images/screenshots/SOC_2.png)
+![Divide by 1](images/screenshots/SOC_2.jpeg)
 
 **Figure 5.** Modified design waveform with `div_sel = 2'b00`.
 
@@ -285,7 +285,7 @@ The `core_clk` waveform follows the `pll_clk` waveform.
 
 ### 7.2 Divide-by-2 mode
 
-![Divide by 2](images/screenshots/SOC_3.png)
+![Divide by 2](images/screenshots/SOC_3.jpeg)
 
 **Figure 6.** Modified design waveform with `div_sel = 2'b01`.
 
@@ -303,7 +303,7 @@ The output clock period is twice the PLL clock period.
 
 ### 7.3 Divide-by-4 mode
 
-![Divide by 4](images/screenshots/SOC_4.png)
+![Divide by 4](images/screenshots/SOC_4.jpeg)
 **Figure 7.** Modified design waveform with `div_sel = 2'b10`.
 
 In this configuration, the divide-by-4 clock is selected.
