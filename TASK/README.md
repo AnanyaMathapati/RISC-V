@@ -247,7 +247,7 @@ The modified testbench applies the three division configurations. The selection 
 
 ## 6. Simulation Results – Baseline
 
-![Baseline GTKWave Waveform](images/screenshots/SOC_1.webp)
+![Baseline Simulation](images/screenshots/SOC_1.jpeg)
 
 **Figure 4.** Baseline pre-synthesis simulation showing the original VSDBabySoC signals.
 
