@@ -174,15 +174,74 @@ The clock selection logic generates `core_clk` according to the stored mode:
 
 The selection is captured during reset and remains stable during normal operation in this implementation.
 
-### 4.5 Modified files
+### 4.5 Modified and Source Files
 
-The main design changes are:
+The programmable clock divider implementation is organized into separate Verilog modules, testbenches and simulation scripts.
 
-- `src/module/clock_divider.v` – programmable clock divider.
-- `src/module/vsdbabysoc.v` – modified top-level module with the new `div_sel` input and divider instance.
-- `src/module/testbench.v` – modified testbench to test the three division modes.
-- `src/module/vsdbabysoc_baseline.v` – original top-level design retained for baseline comparison.
-- `src/module/baseline_testbench.v` – baseline simulation testbench.
+**A. Main RTL Design Files**
+
+| File | Description |
+|---|---|
+| [clock_divider.v](src/module/clock_divider.v) | Implements selectable divide-by-1, divide-by-2 and divide-by-4 clock generation |
+| [vsdbabysoc.v](src/module/vsdbabysoc.v) | Modified VSDBabySoC top-level module with programmable clock divider integration |
+| [vsdbabysoc_baseline.v](src/module/vsdbabysoc_baseline.v) | Original VSDBabySoC top-level module retained for baseline comparison |
+| [rvmyth.tlv](src/module/rvmyth.tlv) | RISC-V processor source in TL-Verilog |
+| [avsdpll.v](src/module/avsdpll.v) | PLL behavioural model |
+| [avsddac.v](src/module/avsddac.v) | DAC behavioural model |
+| [clk_gate.v](src/module/clk_gate.v) | Clock gating module |
+
+**B. Testbench Files**
+
+| File | Description |
+|---|---|
+| [testbench.v](src/module/testbench.v) | Modified testbench for testing all three programmable clock divider modes |
+| [baseline_testbench.v](src/module/baseline_testbench.v) | Baseline testbench for the original VSDBabySoC design |
+
+**C. Simulation Scripts**
+
+| Script | Description |
+|---|---|
+| [run_baseline.sh](scripts/run_baseline.sh) | Compiles and executes the original baseline simulation |
+| [run_pre_synth.sh](scripts/run_pre_synth.sh) | Compiles and executes the modified pre-synthesis simulation |
+
+**D. Simulation and Timing Support Files**
+
+- [Synthesis SDC](src/sdc/vsdbabysoc_synthesis.sdc)
+- [Layout SDC](src/sdc/vsdbabysoc_layout.sdc)
+- [Yosys synthesis script](src/script/yosys.ys)
+- [Simulation include files](src/include/)
+
+All source files, testbenches and scripts are maintained separately in the repository for reproducibility and inspection.
+
+### 4.6 Testbench Implementation
+
+The modified testbench is implemented in `src/module/testbench.v`.
+
+The testbench verifies all three clock divider configurations by changing `div_sel` while reset is asserted.
+
+**Clock Divider Test Configuration**
+
+| Test case | div_sel | Division ratio | Expected period |
+|---|---|---|---|
+| Mode 1 | 2'b00 | /1 | 25 ns |
+| Mode 2 | 2'b01 | /2 | 50 ns |
+| Mode 3 | 2'b10 | /4 | 100 ns |
+
+**Testbench Stimulus Sequence**
+
+1. Initialize the input signals and assert reset.
+2. Select divide-by-1 mode and release reset.
+3. Run the simulation and observe `core_clk`.
+4. Assert reset and select divide-by-2 mode.
+5. Release reset and observe the divided clock.
+6. Repeat the procedure for divide-by-4 mode.
+7. Capture the complete simulation waveform in a VCD file.
+
+**Testbench source:** [testbench.v](src/module/testbench.v)
+
+**Baseline testbench:** [baseline_testbench.v](src/module/baseline_testbench.v)
+
+The testbench also observes the PLL clock, selected core clock, reset, digital DAC input and analog DAC output.
 
 ## 5. Simulation Setup and Commands
 
@@ -244,6 +303,45 @@ The modified testbench applies the three division configurations. The selection 
 | Mode 1 | `00` | 25 ns |
 | Mode 2 | `01` | 50 ns |
 | Mode 3 | `10` | 100 ns |
+
+
+### 5.4 Simulation Automation Scripts
+
+Two shell scripts are provided to reproduce the simulations.
+
+**1. Baseline Simulation**
+
+```bash
+chmod +x scripts/run_baseline.sh
+./scripts/run_baseline.sh
+```
+
+This script compiles the original VSDBabySoC design using Icarus Verilog and generates the baseline VCD waveform.
+
+**2. Modified Pre-Synthesis Simulation**
+
+```bash
+chmod +x scripts/run_pre_synth.sh
+./scripts/run_pre_synth.sh
+```
+
+This script compiles the modified VSDBabySoC design, including the programmable clock divider, and executes the testbench.
+
+**3. Waveform Inspection**
+
+```bash
+gtkwave output/baseline_sim/baseline_sim.vcd
+```
+
+```bash
+gtkwave output/pre_synth_sim/pre_synth_sim.vcd
+```
+
+The generated VCD files can be inspected using GTKWave to compare the baseline and modified clock behaviour.
+
+**Simulation scripts:**
+- [Baseline simulation script](scripts/run_baseline.sh)
+- [Modified simulation script](scripts/run_pre_synth.sh)
 
 ## 6. Simulation Results – Baseline
 
