@@ -169,17 +169,16 @@ The comparison at the specified checkpoint confirms matching DAC functionality.
 
 ### Waveform Evidence
 
-![RTL checkpoint waveform](images/waveforms/rtl_checkpoint.png)
+![RTL waveform](T2.1.jpeg)
 
 *Figure 1: RTL waveform at 66.63 µs.*
 
-![GLS checkpoint waveform](images/waveforms/gls_checkpoint.png)
-
+![GLS waveform](T2.2.jpeg)
 *Figure 2: GLS waveform at 66.63 µs.*
 
 ### RTL-to-GLS Flow
 
-![RTL to GLS flow diagram](images/handwritten/step1_flow.png)
+![GLS and STA flow diagram](T2.5.jpeg)
 
 *Figure 3: RTL simulation, synthesis and gate-level verification flow.*
 
@@ -325,8 +324,7 @@ The calculations are compared with the custom STA results in the following secti
 
 ### Handwritten Prediction
 
-![Timing prediction and graph sketch](images/handwritten/step3_prediction.png)
-
+![Step 3 prediction](T2.6.jpeg)
 *Figure 4: Hand calculation and timing prediction.*
 
 ---
@@ -490,13 +488,15 @@ An ordinary register-to-register hold path was also observed with a positive sla
 
 ### Critical Path Drawings
 
-![Critical path drawings](images/handwritten/step5_paths.png)
+![Critical path drawings](T2.7.jpeg)
 
 *Figure 9: Hand-drawn setup and hold critical paths.*
 
 ### Detailed OpenSTA Report
 
-![Focus corner detailed report](images/reports/focus_corner_report.png)
+![Setup timing report](T2.3.jpeg)
+
+![Hold timing report](T2.4.jpeg)
 
 *Figure 10: Detailed setup and hold timing report at `ss_n40C_1v28`.*
 
@@ -544,7 +544,7 @@ In this design, the worst reported hold path is a clock-gating half-cycle check,
 
 ### Handwritten Timing Explanation
 
-![Setup and hold equations](images/handwritten/step6_equations.png)
+![Setup and hold equations](T2.8.jpeg)
 
 *Figure 11: Setup and hold timing equations and explanation.*
 
