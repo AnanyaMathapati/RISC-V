@@ -1,4 +1,4 @@
-# TASK 22: Programmable Clock Divider – VSDBabySoC
+# TASK : Programmable Clock Divider – VSDBabySoC
 
 **Topic:** Architecture  
 **Design:** Programmable Clock Divider  
